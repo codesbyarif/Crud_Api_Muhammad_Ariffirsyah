@@ -1,6 +1,5 @@
-package com.example.crud_api_muhammad_ariffirsyah.presenter
-
-import com.example.crud_api_muhammad_ariffirsyah.model.DataItem
+package com.example.crud_api_muhammad_ariffirsyah
+import com.example.crud_api_muhammad_ariffirsyah.DataItem
 
 interface CrudView {
     //Untuk get data
@@ -16,4 +15,3 @@ interface CrudView {
     fun onSuccessUpdate(msg : String)
     fun onErrorUpdate(msg : String)
 }
-

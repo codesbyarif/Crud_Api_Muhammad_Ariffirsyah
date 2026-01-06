@@ -1,14 +1,7 @@
-package com.example.crud_api_muhammad_ariffirsyah.presenter
-
+package com.example.crud_api_muhammad_ariffirsyah
 import android.util.Log
-import com.example.crud_api_muhammad_ariffirsyah.MainActivity
-import com.example.crud_api_muhammad_ariffirsyah.model.ResultStaff
-import com.example.crud_api_muhammad_ariffirsyah.model.ResultStatus
-import com.example.crud_api_muhammad_ariffirsyah.network.NetworkConfig
 import retrofit2.Call
 import retrofit2.Response
-
-
 class Presenter(val crudView: MainActivity) {
     //Fungsi GetData
     fun getData(){
@@ -43,4 +36,3 @@ class Presenter(val crudView: MainActivity) {
             })
     }
 }
-

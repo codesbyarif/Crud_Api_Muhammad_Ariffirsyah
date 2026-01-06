@@ -1,7 +1,9 @@
-package com.example.crud_api_muhammad_ariffirsyah.model
+package com.example.crud_api_muhammad_ariffirsyah
+import com.google.gson.annotations.SerializedName
 
-class ResultStatus {
-    val pesan : String? = null
-    val status : Int? = null
-}
-
+data class ResultStatus(
+    @field:SerializedName("pesan")
+    val pesan: String? = null,
+    @field:SerializedName("status")
+    val status: Int? = null
+)

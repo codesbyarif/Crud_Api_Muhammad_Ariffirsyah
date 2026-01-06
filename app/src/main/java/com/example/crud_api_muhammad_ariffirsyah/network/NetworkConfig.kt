@@ -1,7 +1,4 @@
-package com.example.crud_api_muhammad_ariffirsyah.network
-
-import com.example.crud_api_muhammad_ariffirsyah.model.ResultStaff
-import com.example.crud_api_muhammad_ariffirsyah.model.ResultStatus
+package com.example.crud_api_muhammad_ariffirsyah
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
@@ -24,29 +21,41 @@ object NetworkConfig {
     //Retrofit
     fun getRetrofit(): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("http:/192.168.100.6:8080/")
+            .baseUrl("http://192.168.100.6/server_api/")
             .client(getInterceptor())
             .addConverterFactory(GsonConverterFactory.create())  .build()
     }
     fun getService() = getRetrofit().create(StaffService::class.java) }
-interface StaffService{
-    //Fungsi Create Data
+interface StaffService {
+    // Fungsi Create Data (Update parameter)
     @FormUrlEncoded
     @POST("add-staff")
-    fun addStaff(@Field("name") name : String,
-                 @Field("hp") hp : String,
-                 @Field("alamat") alamat : String) : Call<ResultStatus>
-    //Fungsi Get Data
+    fun addStaff(
+        @Field("name") name: String,
+        @Field("hp") hp: String,
+        @Field("alamat") alamat: String,
+        @Field("pekerjaan") pekerjaan: String, // Baru
+        @Field("hobi") hobi: String            // Baru
+    ): Call<ResultStatus>
+
+    // Fungsi Get Data (Tetap)
     @GET("get-staff")
-    fun getData() : Call<ResultStaff>
-    //Fungsi Delete Data
+    fun getData(): Call<ResultStaff>
+
+    // Fungsi Delete Data (Tetap)
     @FormUrlEncoded
     @POST("delete-staff")
-    fun deleteStaff(@Field("id") id: String?) : Call<ResultStatus>
-    //Fungsi Update Data
+    fun deleteStaff(@Field("id") id: String?): Call<ResultStatus>
+
+    // Fungsi Update Data (Update parameter)
     @FormUrlEncoded
     @POST("update-staff")
-    fun updateStaff(@Field("id") id: String,
-                    @Field("name") name: String,
-                    @Field("hp") hp : String,
-                    @Field("alamat") alamat : String) : Call<ResultStatus> }
+    fun updateStaff(
+        @Field("id") id: String,
+        @Field("name") name: String,
+        @Field("hp") hp: String,
+        @Field("alamat") alamat: String,
+        @Field("pekerjaan") pekerjaan: String, // Baru
+        @Field("hobi") hobi: String            // Baru
+    ): Call<ResultStatus>
+}

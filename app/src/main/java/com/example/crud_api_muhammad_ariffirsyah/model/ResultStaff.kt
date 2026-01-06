@@ -1,5 +1,4 @@
-package com.example.crud_api_muhammad_ariffirsyah.model
-
+package com.example.crud_api_muhammad_ariffirsyah
 import com.google.gson.annotations.SerializedName
 data class ResultStaff (
     @field:SerializedName("pesan")
@@ -9,4 +8,3 @@ data class ResultStaff (
     @field:SerializedName("status")
     val status: Int? = null
 )
-
